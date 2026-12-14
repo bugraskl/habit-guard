@@ -179,7 +179,6 @@ def test_curtain_shows_and_hides_on_every_screen(qapp: QApplication) -> None:
     curtain.show("dim", 2, "Hands down!")
     assert curtain._windows
     assert all(w.isVisible() for w in curtain._windows)
-    # Must stay up while another app has focus (macOS hides inactive apps' tool windows).
     assert all(
         w.testAttribute(Qt.WidgetAttribute.WA_MacAlwaysShowToolWindow) for w in curtain._windows
     )
