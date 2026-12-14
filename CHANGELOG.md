@@ -6,6 +6,12 @@ All notable changes are listed here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- macOS: the screen curtain (red frame and message) now also shows while another app is in
+  front. It used to appear only while Habit Guard itself had focus, which for a tray app is
+  almost never; the sound was not affected.
+
 ## [0.2.0] - 2026-10-03
 
 Custom zones, a setup wizard that checks the camera, package managers, and a fix for a

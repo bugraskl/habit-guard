@@ -11,6 +11,7 @@ from conftest import make_face, make_hand
 
 pytest.importorskip("PySide6.QtWidgets")
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication
 
 from habit_guard import i18n, paths
@@ -178,6 +179,9 @@ def test_curtain_shows_and_hides_on_every_screen(qapp: QApplication) -> None:
     curtain.show("dim", 2, "Hands down!")
     assert curtain._windows
     assert all(w.isVisible() for w in curtain._windows)
+    assert all(
+        w.testAttribute(Qt.WidgetAttribute.WA_MacAlwaysShowToolWindow) for w in curtain._windows
+    )
     curtain.show("flash", 3, "Hands down!")
     assert not curtain._windows[0].grab().isNull()
     curtain.hide()
